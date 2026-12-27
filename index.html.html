@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduLearn LMS — Student Portal</title>
+  <meta name="claude:search" content="A demo student learning management system (LMS) with sample data. Sign in with the demo account to view courses, assignments, grades, a deadline calendar and accessibility settings. Purple student portal with light and dark themes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6C3BFF;
+      --primary-hover: #5828E8;
+      --primary-light: #EFEAFF;
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --surface-alt: #F9FAFC;
+      --text: #1A1A2E;
+      --text-muted: #64687F;
+      --border: #E6E8F0;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --warning: #D97706;
+      --warning-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --shadow: 0 10px 30px rgba(26, 26, 46, 0.06);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0F1020;
+      --surface: #181A2E;
+      --surface-alt: #21243D;
+      --text: #F4F5FB;
+      --text-muted: #A1A6C5;
+      --border: #2B2E4A;
+      --primary-light: rgba(108, 59, 255, 0.22);
+      --success-bg: rgba(22, 163, 74, 0.18);
+      --warning-bg: rgba(217, 119, 6, 0.18);
+      --danger-bg: rgba(220, 38, 38, 0.2);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(15px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ================= LOGIN PAGE ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--bg);
+    }
+
+    .login-hero {
+      background: linear-gradient(135deg, #6C3BFF 0%, #4318FF 55%, #1A1A2E 100%);
+      color: #fff;
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -120px;
+      bottom: -120px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .logo-icon.purple {
+      background: var(--primary);
+    }
+
+    .hero-content h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 520px;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      max-width: 460px;
+      line-height: 1.6;
+    }
+
+    .hci-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 2rem;
+    }
+
+    .hci-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .login-panel {
+      display: grid;
+      place-items: center;
+      padding: 2.5rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      padding: 2.5rem;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .login-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-card .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .input {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+    }
+
+    .login-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.3rem;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .demo-hint {
+      margin-top: 1.3rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--text);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* ================= APP SHELL ================= */
+    .app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .app-shell.active {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1.6rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.4rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(108, 59, 255, 0.28);
+    }
+
+    .badge-red {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-area {
+      padding: 1.6rem 2rem 2.5rem;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.6rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title h1 {
+      font-size: 1.65rem;
+    }
+
+    .page-title p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem 0.42rem 0.45rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= DASHBOARD ================= */
+    .welcome-banner {
+      background: linear-gradient(120deg, #6C3BFF, #8A63FF);
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.8rem 2.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .welcome-banner h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .welcome-banner p {
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .banner-stats {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .banner-stat {
+      background: rgba(255,255,255,0.16);
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 105px;
+    }
+
+    .banner-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .banner-stat span {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.08rem;
+    }
+
+    .mini-courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .course-mini {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .course-mini h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .course-mini p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Assignments compact & table */
+    .assignment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .assignment-row:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .tag-high, .tag-late { background: var(--danger-bg); color: var(--danger); }
+    .tag-medium, .tag-pending { background: var(--warning-bg); color: var(--warning); }
+    .tag-low, .tag-submitted { background: var(--success-bg); color: var(--success); }
+
+    /* Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .cal-day-name {
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 0.3rem;
+    }
+
+    .cal-cell {
+      padding: 0.45rem 0;
+      border-radius: 9px;
+    }
+
+    .cal-cell.today {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cal-cell.event {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ================= COURSES PAGE ================= */
+    .filter-bar {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar .input {
+      max-width: 320px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-banner {
+      height: 10px;
+    }
+
+    .course-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .course-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .course-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .course-prof {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ================= TABLE ================= */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= GRADES ================= */
+    .grades-top {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.4rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .gpa-card {
+      background: linear-gradient(145deg, #1A1A2E, #3B287A);
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .gpa-card .gpa-val {
+      font-size: 3.4rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0.4rem 0;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .feedback-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .feedback-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .feedback-card .prof-line {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    .feedback-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ================= PROFILE / SETTINGS ================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.4rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    input:checked + .slider {
+      background: var(--primary);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .slider-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .slider-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 16, 32, 0.6);
+      display: none;
+      place-items: center;
+      padding: 1.2rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 1.7rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .module-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 0.55rem;
+      cursor: pointer;
+    }
+
+    .module-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1A1A2E;
+      color: #fff;
+      padding: 0.9rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 2000;
+      border-left: 4px solid #22C55E;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ================= ACCESSIBILITY & EXTRAS ================= */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #A78BFA; outline-offset: 2px; }
+    .switch input:focus-visible + .slider { outline: 3px solid #A78BFA; outline-offset: 2px; }
+    .user-chip { font-family: inherit; color: var(--text); text-align: left; }
+    .pass-wrap { position: relative; }
+    .pass-wrap .input { padding-right: 4.5rem; }
+    .pass-wrap .link-btn { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); font-size: 0.82rem; }
+    .demo-label { text-align: center; color: var(--text-muted); font-size: 0.76rem; margin-top: 1.2rem; }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2.5rem 1rem; border: 1.5px dashed var(--border); border-radius: var(--radius); }
+    .due-note { display: block; font-size: 0.74rem; color: var(--text-muted); }
+    .due-note.over { color: var(--danger); font-weight: 600; }
+    .cal-nav { display: flex; gap: 0.4rem; }
+    .cal-nav button { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); border-radius: 8px; width: 30px; height: 30px; cursor: pointer; }
+    .cal-cell.today.event { box-shadow: 0 0 0 2px var(--danger); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    body.dark .link-btn, body.dark .course-code, body.dark .feedback-card .prof-line, body.dark .cal-cell.event { color: #B9A5FF; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .login-wrapper { grid-template-columns: 1fr; }
+      .login-hero { display: none; }
+      .app-shell.active { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; }
+      .dashboard-grid, .grades-top, .settings-grid { grid-template-columns: 1fr; }
+      .mini-courses-grid { grid-template-columns: 1fr; }
+      .app-shell.active { grid-template-rows: auto 1fr; align-content: start; }
+      .sidebar { position: sticky; top: 0; z-index: 100; padding: 0.7rem 0.8rem; border-right: none; border-bottom: 1px solid var(--border); min-width: 0; }
+      .sidebar-brand, .sidebar-footer { display: none; }
+      .nav-list { flex-direction: row; overflow-x: auto; }
+      .nav-btn { white-space: nowrap; gap: 0.5rem; padding: 0.6rem 0.8rem; }
+      .main-area { padding: 1.1rem 0.9rem 2rem; min-width: 0; }
+      .dashboard-grid > div, .grades-top > div, .settings-grid > div { min-width: 0; }
+    }
+    @media (min-width: 981px) { .mobile-only { display: none !important; } }
+    @media (max-width: 560px) {
+      .user-chip div:not(.avatar) { display: none; }
+      .user-chip { padding: 0.3rem; }
+      .login-panel { padding: 1rem; }
+      .login-card { padding: 1.5rem; }
+      .welcome-banner { padding: 1.3rem; }
+      .courses-grid, .feedback-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: LOGIN PAGE ================= -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-hero">
+      <div class="logo-badge">
+        <div class="logo-icon">E</div>
+        <span class="brand-name">EduLearn LMS</span>
+      </div>
+      <div class="hero-content">
+        <h1>Smart Learning, Built for Clarity & Focus.</h1>
+        <p>Track your courses, manage assignments, monitor grades, and connect with your professors — all inside one clean, HCI-designed student portal.</p>
+        <div class="hci-pills">
+          <span class="hci-pill">✓ Visibility</span>
+          <span class="hci-pill">✓ Consistency</span>
+          <span class="hci-pill">✓ Feedback</span>
+          <span class="hci-pill">✓ Error Prevention</span>
+          <span class="hci-pill">✓ Accessibility</span>
+        </div>
+      </div>
+      <p style="opacity:0.75; font-size:0.86rem;">Student project by Ahmad Khan • MIS ID: 36321<br>BS Computer Science • Federal Urdu University, Islamabad</p>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="logo-badge" style="margin-bottom:1.2rem;">
+          <div class="logo-icon purple">E</div>
+          <span class="brand-name">EduLearn LMS</span>
+        </div>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in with your Student ID to access your dashboard.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginId">Student ID</label>
+            <input type="text" id="loginId" class="input" value="36321" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPass" class="input" value="123456" autocomplete="off" required />
+              <button type="button" class="link-btn" id="passToggle" onclick="togglePassword()" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="login-row">
+            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+              <input type="checkbox" id="rememberMe" checked /> Remember me
+            </label>
+            <button type="button" class="link-btn" onclick="showToast('Demo only: no email is sent. Any password works.')">Forgot Password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login to Portal</button>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Demo Login:</strong><br>
+          Student ID: <code>36321</code><br>
+          Password: Any password (e.g. <code>123456</code>)
+        </div>
+        <p class="demo-label mobile-only">Student project by Ahmad Khan • MIS ID: 36321<br>BS Computer Science • Federal Urdu University, Islamabad</p>
+        <p class="demo-label">Demo project. All names, grades and feedback are sample data. Do not enter a real password.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="appShell" class="app-shell">
+    <!-- Persistent Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon purple">E</div>
+        <div>
+          <div class="brand-name" style="font-weight:700; font-size:1.1rem;">EduLearn</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">Student LMS Portal</div>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-page="dashboard" onclick="navigate('dashboard')">
+            <span class="nav-btn-left"><span>🏠</span> Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-page="courses" onclick="navigate('courses')">
+            <span class="nav-btn-left"><span>📚</span> My Courses</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-page="assignments" onclick="navigate('assignments')">
+            <span class="nav-btn-left"><span>📝</span> Assignments</span>
+            <span id="pendingBadge" class="badge-red">3</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-page="grades" onclick="navigate('grades')">
+            <span class="nav-btn-left"><span>📊</span> Grades</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-page="settings" onclick="navigate('settings')">
+            <span class="nav-btn-left"><span>⚙️</span> Profile & Settings</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button class="nav-btn" onclick="logout()">
+          <span class="nav-btn-left"><span>🚪</span> Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="page-title">
+          <h1 id="topTitle">Dashboard</h1>
+          <p id="topSubtitle">Overview of your academic progress</p>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle dark mode">🌓 Theme</button>
+          <button type="button" class="btn btn-outline mobile-only" onclick="logout()">Logout</button>
+          <button type="button" class="user-chip" onclick="navigate('settings')" aria-label="Open profile and settings">
+            <div class="avatar" id="topAvatar">AK</div>
+            <div>
+              <div style="font-weight:700; font-size:0.86rem;" id="topUserName">Ahmad Khan</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);" id="topUserId">36321</div>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= PAGE 2: DASHBOARD ================= -->
+      <section id="page-dashboard" class="page active">
+        <div class="welcome-banner">
+          <div>
+            <h2 id="welcomeHeading">Welcome back, Ahmad Khan! 👋</h2>
+            <p id="welcomeSub">BS Computer Science • You have <strong id="bannerPendingText">3 pending assignments</strong> due soon.</p>
+          </div>
+          <div class="banner-stats">
+            <div class="banner-stat">
+              <strong id="bannerGpa">3.72</strong>
+              <span>Current GPA</span>
+            </div>
+            <div class="banner-stat">
+              <strong id="bannerAvg">76%</strong>
+              <span>Avg Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3>My Courses Progress</h3>
+                <button class="link-btn" onclick="navigate('courses')">View All →</button>
+              </div>
+              <div id="dashCourses" class="mini-courses-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Grade Performance Overview</h3>
+                <button class="link-btn" onclick="navigate('grades')">Full Report →</button>
+              </div>
+              <div id="dashChart"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Upcoming Assignments</h3>
+                <button class="link-btn" onclick="navigate('assignments')">Manage →</button>
+              </div>
+              <div id="dashAssignments"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 id="calTitle"></h3>
+                <div class="cal-nav">
+                  <button type="button" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+                  <button type="button" onclick="shiftMonth(1)" aria-label="Next month">›</button>
+                </div>
+              </div>
+              <div id="calendarGrid" class="cal-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: MY COURSES ================= -->
+      <section id="page-courses" class="page">
+        <div class="filter-bar">
+          <input type="text" id="courseSearch" class="input" placeholder="Search course or professor..." oninput="renderCourses()" />
+          <select id="courseFilter" class="input" style="max-width:200px;" onchange="renderCourses()">
+            <option value="all">All Courses</option>
+            <option value="high">Progress ≥ 75%</option>
+            <option value="low">Progress &lt; 75%</option>
+          </select>
+        </div>
+        <div id="coursesGrid" class="courses-grid"></div>
+      </section>
+
+      <!-- ================= PAGE 4: ASSIGNMENTS ================= -->
+      <section id="page-assignments" class="page">
+        <div class="card">
+          <div class="card-header">
+            <h3>All Assignments</h3>
+            <span id="assignSummary" class="tag tag-pending">3 Pending</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Assignment</th>
+                  <th>Course</th>
+                  <th>Due Date</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="assignmentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 5: GRADES ================= -->
+      <section id="page-grades" class="page">
+        <div class="grades-top">
+          <div class="gpa-card">
+            <span style="opacity:0.85; font-size:0.9rem;">Cumulative GPA</span>
+            <div class="gpa-val" id="gradesGpaVal">3.72</div>
+            <span id="gpaStanding" style="opacity:0.85; font-size:0.86rem;"></span>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <h3>Subject-wise Score Breakdown</h3>
+            </div>
+            <div id="gradesChart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Professor Feedback</h3>
+          </div>
+          <div id="feedbackGrid" class="feedback-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 6: PROFILE & SETTINGS ================= -->
+      <section id="page-settings" class="page">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Preferences & Accessibility</h3>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <strong>Dark Mode</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">High-contrast dark interface</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <strong>Assignment Notifications</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Email & portal deadline alerts</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifToggle" checked onchange="showToast(this.checked ? 'Notifications enabled' : 'Notifications muted')" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div style="padding-top:1rem;">
+              <div class="slider-row-head">
+                <span>Accessibility Font Size</span>
+                <span id="fontScaleLabel">100%</span>
+              </div>
+              <input type="range" id="fontScaleSlider" min="90" max="125" value="100" oninput="setFontScale(this.value)" />
+            </div>
+            <div style="margin-top:1.5rem;">
+              <button class="btn btn-danger btn-block" onclick="openModal('resetModal')">↺ Reset All Data to Default</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Edit Profile & Performance</h3>
+            </div>
+            <form id="profileForm" onsubmit="saveProfile(event)">
+              <div class="form-group">
+                <label for="editName">Student Name</label>
+                <input type="text" id="editName" class="input" required />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.9rem;">
+                <div class="form-group">
+                  <label for="editId">Student ID</label>
+                  <input type="text" id="editId" class="input" required />
+                </div>
+                <div class="form-group">
+                  <label for="editGpa">Current GPA</label>
+                  <input type="number" step="0.01" min="0" max="4" id="editGpa" class="input" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="editProgram">Degree Program</label>
+                <input type="text" id="editProgram" class="input" required />
+              </div>
+              <h4 style="margin:1rem 0 0.7rem; font-size:0.94rem;">Update Course Progress (one step = one module)</h4>
+              <div id="courseSliders"></div>
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.8rem;">Save Changes & Update Portal</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= COURSE DETAIL MODAL ================= -->
+  <div id="courseModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span id="modalCode" class="course-code"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalProf" style="font-size:0.86rem; color:var(--text-muted);"></p>
+        </div>
+        <button class="btn btn-outline" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <div class="progress-meta" style="margin-bottom:0.35rem;">
+          <span>Course Completion</span>
+          <span id="modalProgressText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="modalProgressFill" class="progress-fill" style="background:var(--primary); width:0%;"></div>
+        </div>
+      </div>
+      <h4 style="margin-bottom:0.65rem; font-size:0.95rem;">Syllabus Modules (Check to update live progress)</h4>
+      <div id="modalModules"></div>
+    </div>
+  </div>
+
+  <!-- Upload modal -->
+  <div id="uploadModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Upload assignment">
+      <h3>Upload Assignment</h3>
+      <p id="uploadName" style="color:var(--text-muted); font-size:0.88rem; margin:0.3rem 0 1rem;"></p>
+      <form id="uploadForm" onsubmit="submitAssignment(event)">
+        <input type="file" id="uploadFile" class="input" aria-label="Choose file" required />
+        <p class="demo-label">Demo: only the file name is saved in your browser. The file is not sent anywhere.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset confirmation -->
+  <div id="resetModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-label="Reset all data">
+      <h3>Reset all data?</h3>
+      <p style="color:var(--text-muted); margin-top:0.5rem;">Your profile changes, progress and submissions will return to the default sample data.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="resetDefaults()">Yes, reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'edulearn_lms_state_v4';
+    const SESSION_KEY = 'edulearn_lms_session';
+    let calMonth = new Date(2026, 11, 1);
+
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    const DEFAULT_STATE = {
+      student: {
+        name: 'Ahmad Khan',
+        id: '36321',
+        program: 'BS Computer Science',
+        gpa: 3.72
+      },
+      darkMode: false,
+      fontScale: 100,
+      courses: [
+        {
+          id: 'web',
+          code: 'SE-301',
+          name: 'Web Engineering',
+          prof: 'Prof. Saima Kamal',
+          progress: 80,
+          grade: 'A',
+          score: 89,
+          color: '#6C3BFF',
+          feedback: 'Strong frontend architecture and clean responsive layouts. Keep improving API error handling.',
+          modules: [
+            { title: 'HTML5 Semantic Structure & Accessibility', done: true },
+            { title: 'CSS Grid, Flexbox & Design Systems', done: true },
+            { title: 'JavaScript DOM & Async Programming', done: true },
+            { title: 'REST APIs & State Management', done: true },
+            { title: 'Final Deployment & Optimization', done: false }
+          ]
+        },
+        {
+          id: 'isec',
+          code: 'CS-304',
+          name: 'Information Security',
+          prof: 'Prof. Ateya Irum',
+          progress: 60,
+          grade: 'B+',
+          score: 81,
+          color: '#0EA5E9',
+          feedback: 'Good grasp of symmetric encryption and OWASP concepts. Review PKI certificate workflows.',
+          modules: [
+            { title: 'CIA Triad & Threat Modeling', done: true },
+            { title: 'Cryptography & Hashing Algorithms', done: true },
+            { title: 'Network Security & Firewalls', done: true },
+            { title: 'Web Application Vulnerabilities (OWASP)', done: false },
+            { title: 'Incident Response & Auditing', done: false }
+          ]
+        },
+        {
+          id: 'mvc',
+          code: 'SE-308',
+          name: 'MVC Architecture',
+          prof: 'Prof. Aqib',
+          progress: 60,
+          grade: 'B+',
+          score: 78,
+          color: '#10B981',
+          feedback: 'Clean separation of Models and Controllers in Lab 4. Add input validation to your forms.',
+          modules: [
+            { title: 'MVC Design Pattern Fundamentals', done: true },
+            { title: 'Routing & Middleware Pipelines', done: true },
+            { title: 'Controllers & View Engines', done: true },
+            { title: 'ORM & Repository Pattern', done: false },
+            { title: 'Authentication & Role Authorization', done: false }
+          ]
+        },
+        {
+          id: 'hci',
+          code: 'SE-312',
+          name: 'Human-Computer Interaction',
+          prof: 'Prof. Usman Tariq',
+          progress: 80,
+          grade: 'A',
+          score: 92,
+          color: '#F59E0B',
+          feedback: 'Excellent usability heuristics and high-contrast visual hierarchy in your LMS prototype!',
+          modules: [
+            { title: 'Nielsen’s 10 Usability Heuristics', done: true },
+            { title: 'User Personas & Journey Mapping', done: true },
+            { title: 'Wireframing & Rapid Prototyping', done: true },
+            { title: 'Accessibility & Color Contrast Standards', done: true },
+            { title: 'Usability Testing Report', done: false }
+          ]
+        },
+        {
+          id: 'db',
+          code: 'CS-210',
+          name: 'Database Systems',
+          prof: 'Prof. Nadia Mahmood',
+          progress: 60,
+          grade: 'A-',
+          score: 84,
+          color: '#EC4899',
+          feedback: 'Well-normalized ER diagrams and solid SQL join queries. Practice indexing for speed.',
+          modules: [
+            { title: 'ER Modeling & Relational Schema', done: true },
+            { title: 'Normalization (1NF to BCNF)', done: true },
+            { title: 'Complex SQL Queries & Views', done: true },
+            { title: 'Transactions & Concurrency Control', done: false },
+            { title: 'Indexing & Query Optimization', done: false }
+          ]
+        },
+        {
+          id: 'se',
+          code: 'SE-205',
+          name: 'Software Engineering',
+          prof: 'Prof. Bilal Ahmed',
+          progress: 60,
+          grade: 'B',
+          score: 76,
+          color: '#6366F1',
+          feedback: 'Clear SRS documentation and sprint backlog. Expand your automated unit test cases.',
+          modules: [
+            { title: 'SDLC Models & Agile Scrum', done: true },
+            { title: 'Requirements Engineering & SRS', done: true },
+            { title: 'UML Use Case & Sequence Diagrams', done: true },
+            { title: 'Software Testing & QA', done: false },
+            { title: 'CI/CD & Maintenance Strategies', done: false }
+          ]
+        }
+      ],
+      assignments: [
+        { id: 1, title: 'Responsive LMS Dashboard UI', course: 'Web Engineering', due: 'Dec 29, 2026', priority: 'High', status: 'Pending' },
+        { id: 2, title: 'OWASP Top 10 Case Study', course: 'Information Security', due: 'Dec 30, 2026', priority: 'High', status: 'Pending' },
+        { id: 3, title: 'CRUD Module with Auth', course: 'MVC Architecture', due: 'Jan 03, 2027', priority: 'Medium', status: 'Pending' },
+        { id: 4, title: 'Heuristic Evaluation Report', course: 'Human-Computer Interaction', due: 'Dec 22, 2026', priority: 'Low', status: 'Submitted' },
+        { id: 5, title: 'Schema Normalization Lab', course: 'Database Systems', due: 'Dec 20, 2026', priority: 'Medium', status: 'Submitted' },
+        { id: 6, title: 'Sprint 1 Retrospective', course: 'Software Engineering', due: 'Dec 18, 2026', priority: 'Low', status: 'Late' }
+      ]
+    };
+
+    let state = loadState();
+    let activeCourseId = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getInitials(name) {
+      return name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || 'AK';
+    }
+
+    // Login / Logout
+    function showApp() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appShell').classList.add('active');
+      renderAll();
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('loginPass'), btn = document.getElementById('passToggle');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+      btn.setAttribute('aria-pressed', show);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('loginId').value.trim().toUpperCase() !== state.student.id.toUpperCase()) {
+        showToast('Student ID not found. Use ' + state.student.id);
+        return;
+      }
+      try {
+        if (document.getElementById('rememberMe').checked) localStorage.setItem(SESSION_KEY, '1');
+      } catch (err) {}
+      navigate('dashboard');
+      showApp();
+      showToast('Welcome back, ' + state.student.name + '!');
+    });
+
+    function logout() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (err) {}
+      closeModal();
+      document.getElementById('appShell').classList.remove('active');
+      document.getElementById('loginView').style.display = 'grid';
+      document.getElementById('loginId').value = state.student.id;
+      showToast('Logged out successfully.');
+    }
+
+    // Navigation
+    const pageMeta = {
+      dashboard: ['Dashboard', 'Overview of your academic progress'],
+      courses: ['My Courses', 'Enrolled courses, professors & interactive syllabus'],
+      assignments: ['Assignments', 'Track deadlines, priorities & upload submissions'],
+      grades: ['Grades & Feedback', 'GPA summary, subject scores & professor remarks'],
+      settings: ['Profile & Settings', 'Theme, accessibility & live student performance editor']
+    };
+
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-btn[data-page]').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === page);
+        if (b.dataset.page === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+      document.getElementById('topTitle').textContent = pageMeta[page][0];
+      document.getElementById('topSubtitle').textContent = pageMeta[page][1];
+      window.scrollTo(0, 0);
+    }
+
+    // Theme & Accessibility
+    function toggleDarkMode(force) {
+      state.darkMode = typeof force === 'boolean' ? force : !state.darkMode;
+      document.body.classList.toggle('dark', state.darkMode);
+      const tgl = document.getElementById('darkModeToggle');
+      if (tgl) tgl.checked = state.darkMode;
+      saveState();
+    }
+
+    function setFontScale(val) {
+      state.fontScale = Number(val);
+      document.documentElement.style.setProperty('--font-scale', (state.fontScale / 100).toString());
+      document.getElementById('fontScaleLabel').textContent = state.fontScale + '%';
+      saveState();
+    }
+
+    // Render Helpers
+    function renderChart(containerId) {
+      const w = 560, h = 210, pad = 28;
+      const barW = 46;
+      const gap = (w - pad * 2 - barW * state.courses.length) / (state.courses.length - 1 || 1);
+      let bars = '';
+      state.courses.forEach((c, i) => {
+        const x = pad + i * (barW + gap);
+        const bh = (c.score / 100) * (h - 55);
+        const y = h - 30 - bh;
+        bars += `
+          <g>
+            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="8" fill="${c.color}">
+              <title>${c.name}: ${c.score}% (${c.grade})</title>
+            </rect>
+            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${c.score}%</text>
+            <text x="${x + barW / 2}" y="${h - 10}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">${c.code}</text>
+          </g>
+        `;
+      });
+      document.getElementById(containerId).innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; overflow:visible;">
+          <line x1="${pad}" y1="${h - 30}" x2="${w - pad}" y2="${h - 30}" stroke="var(--border)" stroke-width="1.5" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderCalendar() {
+      const y = calMonth.getFullYear(), m = calMonth.getMonth();
+      const now = new Date();
+      let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-day-name">${d}</div>`).join('');
+      for (let i = 0; i < new Date(y, m, 1).getDay(); i++) html += '<div></div>';
+      for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+        const due = state.assignments.filter(a => {
+          const x = new Date(a.due);
+          return a.status === 'Pending' && x.getFullYear() === y && x.getMonth() === m && x.getDate() === d;
+        });
+        let cls = 'cal-cell';
+        if (now.getFullYear() === y && now.getMonth() === m && now.getDate() === d) cls += ' today';
+        if (due.length) cls += ' event';
+        html += `<div class="${cls}" title="${esc(due.map(a => a.title).join(', '))}">${d}</div>`;
+      }
+      document.getElementById('calTitle').textContent = calMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('calendarGrid').innerHTML = html;
+    }
+
+    function shiftMonth(step) {
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + step, 1);
+      renderCalendar();
+    }
+
+    function dueNote(a) {
+      if (a.status !== 'Pending') return '';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const days = Math.round((new Date(a.due) - today) / 86400000);
+      if (days < 0) return '<span class="due-note over">Overdue</span>';
+      const text = days === 0 ? 'Due today' : days === 1 ? 'Due tomorrow' : days + ' days left';
+      return `<span class="due-note">${text}</span>`;
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('dark', state.darkMode);
+      document.getElementById('darkModeToggle').checked = state.darkMode;
+      document.documentElement.style.setProperty('--font-scale', (state.fontScale / 100).toString());
+      document.getElementById('fontScaleSlider').value = state.fontScale;
+      document.getElementById('fontScaleLabel').textContent = state.fontScale + '%';
+
+      const pendingCount = state.assignments.filter(a => a.status === 'Pending').length;
+      const avgProg = Math.round(state.courses.reduce((s, c) => s + c.progress, 0) / state.courses.length);
+
+      // Header & Banner
+      document.getElementById('topAvatar').textContent = getInitials(state.student.name);
+      document.getElementById('topUserName').textContent = state.student.name;
+      document.getElementById('topUserId').textContent = state.student.id;
+      document.getElementById('welcomeHeading').textContent = `Welcome back, ${state.student.name}! 👋`;
+      document.getElementById('welcomeSub').innerHTML = `${esc(state.student.program)} • You have <strong>${pendingCount} pending assignment${pendingCount === 1 ? '' : 's'}</strong>.`;
+      document.getElementById('bannerGpa').textContent = Number(state.student.gpa).toFixed(2);
+      document.getElementById('bannerAvg').textContent = avgProg + '%';
+      document.getElementById('gradesGpaVal').textContent = Number(state.student.gpa).toFixed(2);
+
+      const gpa = Number(state.student.gpa);
+      document.getElementById('gpaStanding').textContent = 'Out of 4.00 • ' + (gpa >= 3.5 ? "Dean's List Track" : gpa >= 2 ? 'Good Standing' : 'Needs Improvement');
+
+      const badge = document.getElementById('pendingBadge');
+      badge.textContent = pendingCount;
+      badge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      document.getElementById('assignSummary').textContent = `${pendingCount} Pending`;
+      document.getElementById('assignSummary').className = `tag ${pendingCount > 0 ? 'tag-pending' : 'tag-submitted'}`;
+
+      // Dashboard Courses (first 4)
+      document.getElementById('dashCourses').innerHTML = state.courses.slice(0, 4).map(c => `
+        <div class="course-mini">
+          <h4>${c.name}</h4>
+          <p>${c.prof}</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%; background:${c.color};"></div></div>
+          <div class="progress-meta"><span>${c.progress}% Complete</span><span>${c.grade}</span></div>
+        </div>
+      `).join('');
+
+      // Dashboard Assignments
+      document.getElementById('dashAssignments').innerHTML = sortedAssignments().slice(0, 4).map(a => `
+        <div class="assignment-row">
+          <div>
+            <div style="font-weight:600; font-size:0.88rem;">${a.title}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${a.course} • Due ${a.due}</div>
+          </div>
+          <span class="tag tag-${a.status.toLowerCase()}">${a.status}</span>
+        </div>
+      `).join('');
+
+      renderChart('dashChart');
+      renderChart('gradesChart');
+      renderCalendar();
+      renderCourses();
+      renderAssignments();
+      renderFeedback();
+      renderSettingsForm();
+    }
+
+    function renderCourses() {
+      const q = (document.getElementById('courseSearch')?.value || '').toLowerCase();
+      const filter = document.getElementById('courseFilter')?.value || 'all';
+      const filtered = state.courses.filter(c => {
+        const matchText = c.name.toLowerCase().includes(q) || c.prof.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+        const matchProg = filter === 'all' || (filter === 'high' ? c.progress >= 75 : c.progress < 75);
+        return matchText && matchProg;
+      });
+      document.getElementById('coursesGrid').innerHTML = filtered.map(c => `
+        <div class="course-card">
+          <div class="course-banner" style="background:${c.color};"></div>
+          <div class="course-body">
+            <span class="course-code">${c.code} • Grade: ${c.grade}</span>
+            <h3>${c.name}</h3>
+            <div class="course-prof">👨‍🏫 ${c.prof}</div>
+            <div style="margin-top:auto;">
+              <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%; background:${c.color};"></div></div>
+              <div class="progress-meta" style="margin-bottom:1rem;">
+                <span>${c.progress}% Complete</span>
+                <span>${c.score}% Score</span>
+              </div>
+              <button class="btn btn-primary btn-block" onclick="openCourseModal('${c.id}')">Continue Learning</button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<div class="empty">No course matches your search. Try another name or filter.</div>';
+    }
+
+    function renderAssignments() {
+      document.getElementById('assignmentsTable').innerHTML = sortedAssignments().map(a => `
+        <tr>
+          <td><strong>${a.title}</strong></td>
+          <td>${a.course}</td>
+          <td>${a.due}${dueNote(a)}</td>
+          <td><span class="tag tag-${a.priority.toLowerCase()}">${a.priority}</span></td>
+          <td><span class="tag tag-${a.status.toLowerCase()}">${a.status}</span></td>
+          <td>
+            ${a.status === 'Pending'
+              ? `<button class="btn btn-primary" style="padding:0.45rem 0.85rem; font-size:0.82rem;" onclick="openUpload(${a.id})">↑ Upload</button>`
+              : `<span style="color:var(--text-muted); font-size:0.84rem;">${a.status === 'Submitted' ? '✓ Done' + (a.file ? ' • ' + esc(a.file) : '') : 'Closed'}</span>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function sortedAssignments() {
+      return [...state.assignments].sort((a, b) =>
+        (a.status !== 'Pending') - (b.status !== 'Pending') || new Date(a.due) - new Date(b.due));
+    }
+
+    let uploadId = null;
+    function openUpload(id) {
+      const a = state.assignments.find(item => item.id === id);
+      if (!a) return;
+      uploadId = id;
+      document.getElementById('uploadName').textContent = a.title + ' • ' + a.course;
+      document.getElementById('uploadForm').reset();
+      openModal('uploadModal');
+    }
+
+    function submitAssignment(e) {
+      e.preventDefault();
+      const a = state.assignments.find(item => item.id === uploadId);
+      const file = document.getElementById('uploadFile').files[0];
+      if (!a || !file) return;
+      a.status = 'Submitted';
+      a.file = file.name;
+      saveState();
+      renderAll();
+      closeModal();
+      showToast('Assignment marked as submitted ✓');
+    }
+
+    function renderFeedback() {
+      document.getElementById('feedbackGrid').innerHTML = state.courses.map(c => `
+        <div class="feedback-card">
+          <h4>${c.name}</h4>
+          <div class="prof-line">${c.prof} • Grade: ${c.grade}</div>
+          <p>"${c.feedback}"</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSettingsForm() {
+      document.getElementById('editName').value = state.student.name;
+      document.getElementById('editId').value = state.student.id;
+      document.getElementById('editGpa').value = state.student.gpa;
+      document.getElementById('editProgram').value = state.student.program;
+      document.getElementById('courseSliders').innerHTML = state.courses.map(c => `
+        <div class="slider-row">
+          <div class="slider-row-head">
+            <span>${c.name}</span>
+            <span id="lbl-${c.id}">${c.progress}%</span>
+          </div>
+          <input type="range" min="0" max="100" step="${100 / c.modules.length}" value="${c.progress}" aria-label="${c.name} progress" data-cid="${c.id}"
+            oninput="document.getElementById('lbl-${c.id}').textContent = this.value + '%'" />
+        </div>
+      `).join('');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.student.name = document.getElementById('editName').value.trim();
+      state.student.id = document.getElementById('editId').value.trim();
+      state.student.gpa = parseFloat(document.getElementById('editGpa').value) || 0;
+      state.student.program = document.getElementById('editProgram').value.trim();
+      document.querySelectorAll('#courseSliders input[data-cid]').forEach(inp => {
+        const c = state.courses.find(x => x.id === inp.dataset.cid);
+        if (!c) return;
+        c.progress = Number(inp.value);
+        const done = Math.round(c.progress / 100 * c.modules.length);
+        c.modules.forEach((m, i) => m.done = i < done);
+      });
+      saveState();
+      renderAll();
+      showToast('Profile & performance updated live!');
+    }
+
+    function resetDefaults() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      closeModal();
+      showToast('Portal reset to default data.');
+    }
+
+    // Course Modal
+    function openCourseModal(id) {
+      activeCourseId = id;
+      const c = state.courses.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modalCode').textContent = c.code;
+      document.getElementById('modalTitle').textContent = c.name;
+      document.getElementById('modalProf').textContent = c.prof;
+      document.getElementById('modalProgressText').textContent = c.progress + '%';
+      document.getElementById('modalProgressFill').style.width = c.progress + '%';
+      document.getElementById('modalProgressFill').style.background = c.color;
+      document.getElementById('modalModules').innerHTML = c.modules.map((m, idx) => `
+        <label class="module-item">
+          <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleModule(${idx}, this.checked)" />
+          <span>${m.title}</span>
+        </label>
+      `).join('');
+      openModal('courseModal');
+    }
+
+    function toggleModule(idx, checked) {
+      const c = state.courses.find(x => x.id === activeCourseId);
+      if (!c) return;
+      c.modules[idx].done = checked;
+      const doneCount = c.modules.filter(m => m.done).length;
+      c.progress = Math.round((doneCount / c.modules.length) * 100);
+      document.getElementById('modalProgressText').textContent = c.progress + '%';
+      document.getElementById('modalProgressFill').style.width = c.progress + '%';
+      saveState();
+      renderAll();
+      showToast(`${c.name} progress updated to ${c.progress}%`);
+    }
+
+    let lastFocus = null;
+    function openModal(id) {
+      lastFocus = document.activeElement;
+      const m = document.getElementById(id);
+      m.classList.add('open');
+      m.querySelector('button, input').focus();
+    }
+
+    function closeModal() {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // Initialize on load
+    document.body.classList.toggle('dark', state.darkMode);
+    document.documentElement.style.setProperty('--font-scale', (state.fontScale / 100).toString());
+    document.getElementById('loginId').value = state.student.id;
+    try { if (localStorage.getItem(SESSION_KEY)) showApp(); } catch (err) {}
+  </script>
+</body>
+</html>
